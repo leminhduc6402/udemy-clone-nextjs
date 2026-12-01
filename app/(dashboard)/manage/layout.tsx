@@ -1,14 +1,22 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 
-export const instant = false;
-export const dynamic = "force-dynamic";
-
-const AdminLayout = async ({ children }: { children: React.ReactNode }) => {
+async function AuthGuard({ children }: { children: React.ReactNode }) {
   const { userId } = await auth();
   if (!userId) return redirect("/sign-in");
 
-  return <div>{children}</div>;
-};
+  return <>{children}</>;
+}
 
-export default AdminLayout;
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<div>Đang kiểm tra quyền truy cập...</div>}>
+      <AuthGuard>{children}</AuthGuard>
+    </Suspense>
+  );
+}

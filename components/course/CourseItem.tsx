@@ -19,7 +19,7 @@ const CourseItem = () => {
   ];
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4">
+    <div className="bg-card text-card-foreground border-border rounded-lg border p-4">
       <Link href="#" className="relative block h-44">
         <Image
           src="https://images.unsplash.com/photo-1716881763995-097b7a68ea3d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
@@ -35,10 +35,10 @@ const CourseItem = () => {
         </span>
       </Link>
       <div className="pt-4">
-        <h3 className="mb-5 text-base font-semibold text-gray-900">
+        <h3 className="text-card-foreground mb-5 text-base font-semibold">
           Advanced React and Next.js
         </h3>
-        <div className="mb-4 flex items-center gap-3 text-xs text-gray-500">
+        <div className="text-muted-foreground mb-4 flex items-center gap-3 text-xs">
           {courseInfo.map((item, index) => (
             <div key={index} className="flex items-center justify-center gap-2">
               {item.icon} <span>{item.title}</span>

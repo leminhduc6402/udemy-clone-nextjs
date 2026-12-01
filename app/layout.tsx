@@ -4,6 +4,7 @@ import { manrope } from "@/utils";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { ThemeProvider } from "@/components/common/ThemeProvider";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -13,12 +14,33 @@ export const metadata: Metadata = {
     "Học tập online, cùng nhau phát triển, nắm vững kiến thức, phát triển kỹ năng.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={cn("h-full", "antialiased", manrope.variable, "font-sans", geist.variable)}>
+    <html
+      lang="en"
+      className={cn(
+        "h-full",
+        "antialiased",
+        manrope.variable,
+        "font-sans",
+        geist.variable
+      )}
+      suppressHydrationWarning
+    >
       <body>
         <ClerkProvider>
-          {children}
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            {children}
+          </ThemeProvider>
           {/* <div className="wrapper grid h-screen grid-cols-[300px_1fr]">
             <Sidebar />
             <div className="flex items-center justify-center">

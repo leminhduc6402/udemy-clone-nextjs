@@ -1,12 +1,22 @@
 "use server";
 
-import User, { IUser } from "@/database/user.model";
+import User from "@/database/user.model";
+import { TCreateUser } from "@/types";
 import { connectToDatabase } from "../mongoose";
 
-export default async function createUser(params: IUser) {
+export default async function createUser(params: TCreateUser) {
   try {
-    connectToDatabase();
+    await connectToDatabase();
     const newUser = await User.create(params);
-    return newUser;
-  } catch (error) {}
+    return {
+      success: true,
+      data: JSON.parse(JSON.stringify(newUser)),
+    };
+  } catch (error) {
+    console.log("createUser error:", error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Failed to create user",
+    };
+  }
 }

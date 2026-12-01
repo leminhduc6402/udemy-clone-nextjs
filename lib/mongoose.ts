@@ -17,8 +17,9 @@ export const connectToDatabase = async () => {
       dbName: "Educamy",
     });
     isConnected = true;
+    console.log("Connected to MongoDB");
   } catch (error) {
-    console.log(error);
-    console.log("Error in database connection");
+    console.log("Error in database connection:", error);
+    throw error;
   }
 };

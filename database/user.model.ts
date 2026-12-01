@@ -5,7 +5,7 @@ export interface IUser extends Document {
   clerkId: string;
   name: string;
   username: string;
-  email: string;
+  email_address: string;
   avatar: string;
   courses: Schema.Types.ObjectId[];
   status: EUserStatus;
@@ -24,9 +24,13 @@ const UserSchema = new Schema<IUser>(
     },
     username: {
       type: String,
+      unique: true,
+      required: true,
     },
-    email: {
+    email_address: {
       type: String,
+      unique: true,
+      required: true,
     },
     avatar: {
       type: String,

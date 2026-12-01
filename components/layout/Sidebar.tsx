@@ -8,7 +8,7 @@ import { UserButton } from "@clerk/nextjs";
 export default function Sidebar() {
   return (
     <Suspense fallback={<div className="w-75" />}>
-      <div className="flex flex-col border-r border-r-gray-200 bg-white px-4 py-2">
+      <div className="bg-sidebar text-sidebar-foreground border-sidebar-border flex flex-col border-r px-4 py-2">
         <Link href="/" className="mb-5 text-3xl font-bold">
           Educamy
         </Link>
