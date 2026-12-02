@@ -1,11 +1,14 @@
+"use client";
 import { menuItems } from "@/constants";
 import Link from "next/link";
 import { TMenuItem } from "@/types";
 import { Suspense } from "react";
-import { ActiveLink } from "../common";
-import { UserButton } from "@clerk/nextjs";
+import { ActiveLink, ModeToggle } from "../common";
+import { useAuth, UserButton } from "@clerk/nextjs";
+import { LoginIcon } from "../icons";
 
 export default function Sidebar() {
+  const { userId } = useAuth();
   return (
     <Suspense fallback={<div className="w-75" />}>
       <div className="bg-sidebar text-sidebar-foreground border-sidebar-border flex flex-col border-r px-4 py-2">
@@ -17,9 +20,18 @@ export default function Sidebar() {
             <MenuItem key={index} {...item} />
           ))}
         </ul>
-        <div className="mt-auto flex items-center justify-end">
-          {" "}
-          <UserButton />
+        <div className="mt-auto flex items-center justify-end gap-4">
+          <ModeToggle />
+          {!userId ? (
+            <Link
+              href="/sign-in"
+              className="bg-primary flex size-10 items-center justify-center rounded-lg p-1 text-white"
+            >
+              <LoginIcon className="size-5" />
+            </Link>
+          ) : (
+            <UserButton />
+          )}
         </div>
       </div>
     </Suspense>

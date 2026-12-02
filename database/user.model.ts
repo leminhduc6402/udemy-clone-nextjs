@@ -5,12 +5,12 @@ export interface IUser extends Document {
   clerkId: string;
   name: string;
   username: string;
-  email_address: string;
+  email: string;
   avatar: string;
   courses: Schema.Types.ObjectId[];
   status: EUserStatus;
   role: EUserRole;
-  createdAt: Date;
+  created_at: Date;
 }
 const UserSchema = new Schema<IUser>(
   {
@@ -27,7 +27,7 @@ const UserSchema = new Schema<IUser>(
       unique: true,
       required: true,
     },
-    email_address: {
+    email: {
       type: String,
       unique: true,
       required: true,
@@ -46,7 +46,7 @@ const UserSchema = new Schema<IUser>(
       enum: Object.values(EUserRole),
       default: EUserRole.USER,
     },
-    createdAt: {
+    created_at: {
       type: Date,
       default: Date.now,
     },

@@ -1,5 +1,6 @@
+import createUser from "@/lib/actions/user.action";
 import { verifyWebhook } from "@clerk/nextjs/webhooks";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
@@ -7,11 +8,17 @@ export async function POST(req: NextRequest) {
 
     // Do something with payload
     // For this guide, log payload to console
-    const { id } = evt.data;
     const eventType = evt.type;
-
     if (eventType === "user.created") {
-      console.log("userId:", id);
+      const { id, username, email_addresses, image_url } = evt.data;
+      const user = await createUser({
+        clerkId: id,
+        email: email_addresses[0].email_address,
+        name: username!,
+        username: username!,
+        avatar: image_url,
+      });
+      return NextResponse.json({ message: "User created successfully", user });
     }
 
     return new Response("Webhook received", { status: 200 });

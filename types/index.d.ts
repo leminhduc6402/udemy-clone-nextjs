@@ -12,7 +12,7 @@ export type TMenuItem = {
 export type TCreateUser = {
   clerkId: string;
   username: string;
-  email_address: string;
+  email: string;
   name?: string;
   avatar?: string;
 };
