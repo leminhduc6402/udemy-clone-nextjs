@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
     // Do something with payload
     // For this guide, log payload to console
     const eventType = evt.type;
+    console.log("Check: ", eventType);
     if (eventType === "user.created") {
       const { id, username, email_addresses, image_url } = evt.data;
       const user = await createUser({
