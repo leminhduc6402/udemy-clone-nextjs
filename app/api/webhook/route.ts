@@ -1,4 +1,4 @@
-import createUser from "@/lib/actions/user.action";
+import { createUser } from "@/lib/actions/user.action";
 import { verifyWebhook } from "@clerk/nextjs/webhooks";
 import { NextRequest, NextResponse } from "next/server";
 
