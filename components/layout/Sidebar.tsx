@@ -25,7 +25,7 @@ export default function Sidebar() {
           {!userId ? (
             <Link
               href="/sign-in"
-              className="bg-primary flex size-10 items-center justify-center rounded-lg p-1 text-white"
+              className="bg-primary flex size-8 items-center justify-center rounded-lg text-white"
             >
               <LoginIcon className="size-5" />
             </Link>

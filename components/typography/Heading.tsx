@@ -5,7 +5,7 @@ type Props = {
 };
 
 const Heading = ({ children }: Props) => {
-  return <h1 className="text-3xl font-bold">{children}</h1>;
+  return <h1 className="text-2xl font-bold lg:text-3xl">{children}</h1>;
 };
 
 export default Heading;

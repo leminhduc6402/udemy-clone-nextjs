@@ -1,6 +1,6 @@
 "use client";
 
-import createUser from "@/lib/actions/user.action";
+import { createUser } from "@/lib/actions/user.action";
 import { Button } from "./ui/button";
 
 export const TestButton = () => {
