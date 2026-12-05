@@ -2,17 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { FormInput, FormWrapper } from "@/components/common/form";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { FieldGroup } from "@/components/ui/field";
 import { toast } from "@/components/ui/toast";
 
 const formSchema = z.object({
@@ -61,44 +56,22 @@ export default function CourseAddNew() {
   }
 
   return (
-    <form
-      onSubmit={form.handleSubmit(onSubmit)}
+    <FormWrapper
+      form={form}
+      onSubmit={onSubmit}
       className="mt-10 flex flex-col gap-6"
-      autoComplete="off"
     >
       <FieldGroup className="grid grid-cols-1 gap-8 md:grid-cols-2">
-        <Controller
+        <FormInput
           name="title"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="course-title">Tên khóa học *</FieldLabel>
-              <Input
-                {...field}
-                id="course-title"
-                placeholder="Tên khóa học"
-                aria-invalid={fieldState.invalid}
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
+          label="Tên khóa học"
+          placeholder="Tên khóa học"
+          required
         />
-
-        <Controller
+        <FormInput
           name="slug"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="course-slug">Đường dẫn khóa học</FieldLabel>
-              <Input
-                {...field}
-                id="course-slug"
-                placeholder="khoa-hoc-lap-trinh"
-                aria-invalid={fieldState.invalid}
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
+          label="Đường dẫn khóa học"
+          placeholder="khoa-hoc-lap-trinh"
         />
       </FieldGroup>
 
@@ -107,6 +80,6 @@ export default function CourseAddNew() {
           {isSubmitting ? "Đang tạo..." : "Tạo khóa học"}
         </Button>
       </div>
-    </form>
+    </FormWrapper>
   );
 }
