@@ -77,7 +77,7 @@ export function FormImageUpload({
             className={className}
           >
             <div className="flex flex-col gap-3">
-              <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-dashed border-input bg-muted/30">
+              <div className="border-input bg-muted/30 relative flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-dashed">
                 {previewUrl ? (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -103,14 +103,16 @@ export function FormImageUpload({
                     type="button"
                     onClick={() => inputRef.current?.click()}
                     disabled={disabled || isUploading}
-                    className="flex flex-col items-center gap-2 text-sm text-muted-foreground hover:text-foreground disabled:opacity-50"
+                    className="text-muted-foreground hover:text-foreground flex flex-col items-center gap-2 text-sm disabled:opacity-50"
                   >
                     {isUploading ? (
                       <Loader2Icon className="size-6 animate-spin" />
                     ) : (
                       <ImagePlusIcon className="size-6" />
                     )}
-                    <span>{isUploading ? "Đang tải ảnh..." : "Chọn ảnh tải lên"}</span>
+                    <span>
+                      {isUploading ? "Đang tải ảnh..." : "Chọn ảnh tải lên"}
+                    </span>
                   </button>
                 )}
 

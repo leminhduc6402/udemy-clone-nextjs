@@ -1,14 +1,17 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import slugify from "slugify";
 import { z } from "zod";
 
 import { FormInput, FormWrapper } from "@/components/common/form";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { toast } from "@/components/ui/toast";
+import { createCourse } from "@/lib/actions/course.action";
 
 const formSchema = z.object({
   title: z
@@ -21,6 +24,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export default function CourseAddNew() {
+  const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<FormValues>({
@@ -34,15 +38,33 @@ export default function CourseAddNew() {
   async function onSubmit(values: FormValues) {
     setIsSubmitting(true);
     try {
-      // TODO: Gọi server action tạo khóa học ở đây (ví dụ: createCourse(values))
-      console.log("Course values:", values);
+      const slug = slugify(values.slug?.trim() || values.title, {
+        lower: true,
+        strict: true,
+      });
+
+      const res = await createCourse({
+        title: values.title,
+        slug,
+      });
+
+      if (!res.success) {
+        toast.add({
+          title: "Tạo khóa học thất bại",
+          description: res.message,
+          type: "error",
+        });
+        return;
+      }
 
       toast.add({
         title: "Tạo khóa học thành công",
         description: `Khóa học "${values.title}" đã được tạo.`,
         type: "success",
       });
+
       form.reset();
+      router.push(`/manage/courses/update?slug=${res.data.slug}`);
     } catch (error) {
       toast.add({
         title: "Tạo khóa học thất bại",

@@ -7,6 +7,8 @@ import { io } from "next/cache";
 
 export async function createUser(params: TCreateUser) {
   try {
+    await io();
+
     await connectToDatabase();
     const newUser = await User.create(params);
     return {

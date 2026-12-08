@@ -4,6 +4,8 @@ import { Document, model, models, Schema } from "mongoose";
 export interface ICourse extends Document {
   title: string;
   description: string;
+  image: string;
+  intro_url: string;
   price: number;
   sale_price: number;
   slug: string;
@@ -32,14 +34,23 @@ const CourseSchema = new Schema<ICourse>(
     },
     description: {
       type: String,
+      default: "",
+    },
+    image: {
+      type: String,
+      default: "",
+    },
+    intro_url: {
+      type: String,
+      default: "",
     },
     price: {
       type: Number,
-      required: true,
+      default: 0,
     },
     sale_price: {
       type: Number,
-      required: true,
+      default: 0,
     },
     slug: {
       type: String,
@@ -54,7 +65,6 @@ const CourseSchema = new Schema<ICourse>(
     author: {
       type: Schema.Types.ObjectId,
       ref: "User",
-      required: true,
     },
     level: {
       type: String,
