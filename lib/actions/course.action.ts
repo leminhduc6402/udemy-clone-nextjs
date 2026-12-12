@@ -14,6 +14,45 @@ import type {
   TUpdateCourse,
 } from "@/types";
 
+export async function getAllCourse() {
+  try {
+    await io();
+    connectToDatabase();
+
+    const courses = await Course.find();
+    return {
+      success: true,
+      data: JSON.parse(JSON.stringify(courses)) as TCourseItem[],
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Lấy danh sách khóa học thất bại",
+    };
+  }
+}
+
+export async function getCourseBySlug({ slug }: { slug: string }) {
+  try {
+    await io();
+    connectToDatabase();
+
+    const course = await Course.findOne({ slug });
+    return {
+      success: true,
+      data: JSON.parse(JSON.stringify(course)) as TCourseItem,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Lấy khóa học thất bại",
+    };
+  }
+}
+
 export async function createCourse(
   data: TCreateCourse
 ): Promise<TActionResult<TCourseItem>> {
@@ -55,8 +94,7 @@ export async function createCourse(
   } catch (error) {
     return {
       success: false,
-      message:
-        error instanceof Error ? error.message : "Tạo khóa học thất bại",
+      message: error instanceof Error ? error.message : "Tạo khóa học thất bại",
     };
   }
 }

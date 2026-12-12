@@ -37,7 +37,7 @@ export type TCourseItem = {
   views: number;
   rating: number[];
   info: {
-    requirement: string[];
+    requirements: string[];
     benefits: string[];
     qa: {
       question: string;

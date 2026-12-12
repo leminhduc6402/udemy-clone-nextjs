@@ -1,0 +1,181 @@
+import { PlayIcon, UsersIcon } from "@/components/icons";
+import StudyIcon from "@/components/icons/StudyIcon";
+import { Button } from "@/components/ui/button";
+import { getCourseBySlug } from "@/lib/actions/course.action";
+import Image from "next/image";
+
+const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
+  const { slug } = await params;
+  if (!slug) {
+    return (
+      <div>
+        <p className="text-muted-foreground mt-4 text-sm">
+          Không tìm thấy đường dẫn khóa học.
+        </p>
+      </div>
+    );
+  }
+  const data = await getCourseBySlug({
+    slug,
+  });
+  if (!data.data) return null;
+  const course = data.data;
+  return (
+    <div className="grid min-h-screen items-start gap-8 lg:grid-cols-[2fr_1fr]">
+      <div>
+        <div className="border-border bg-card relative mb-6 aspect-video overflow-hidden rounded-xl border shadow-2xs">
+          <Image
+            src={
+              course.image ||
+              "https://images.unsplash.com/photo-1716881763995-097b7a68ea3d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            }
+            alt={course.title || "Course thumbnail"}
+            fill
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <h1 className="text-foreground mb-6 text-2xl font-bold tracking-tight lg:text-3xl">
+          {course?.title}
+        </h1>
+        <BoxSection title="Mô tả">
+          <div className="border-border bg-card text-muted-foreground rounded-xl border p-5 leading-relaxed shadow-2xs">
+            {course?.description || "Chưa có mô tả cho khóa học này."}
+          </div>
+        </BoxSection>
+        <BoxSection title="Thông tin">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <BoxInfo title="Bài học">100</BoxInfo>
+            <BoxInfo title="Lượt xem">{course.views ?? 0}</BoxInfo>
+            <BoxInfo title="Trình độ">{course.level || "Cơ bản"}</BoxInfo>
+            <BoxInfo title="Thời lượng">100</BoxInfo>
+          </div>
+        </BoxSection>
+        <BoxSection title="Yêu cầu">
+          <div className="flex flex-col gap-2.5">
+            {course.info.requirements &&
+              course.info.requirements.map((r: string, index: number) => (
+                <div
+                  key={index}
+                  className="border-border bg-card text-card-foreground flex items-start gap-3 rounded-lg border px-4 py-3 text-sm shadow-2xs"
+                >
+                  <span className="bg-primary/15 text-primary mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold">
+                    {index + 1}
+                  </span>
+                  <span className="leading-relaxed">{r}</span>
+                </div>
+              ))}
+          </div>
+        </BoxSection>
+        <BoxSection title="Lợi ích">
+          <div className="flex flex-col gap-2.5">
+            {course.info.benefits.map((r: string, index: number) => (
+              <div
+                key={index}
+                className="border-border bg-card text-card-foreground flex items-start gap-3 rounded-lg border px-4 py-3 text-sm shadow-2xs"
+              >
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                  ✓
+                </span>
+                <span className="leading-relaxed">{r}</span>
+              </div>
+            ))}
+          </div>
+        </BoxSection>
+        <BoxSection title="Q.A">
+          <div className="flex flex-col gap-3">
+            {course.info.qa.map(
+              (qa: { question: string; answer: string }, index: number) => (
+                <div
+                  key={index}
+                  className="border-border bg-card rounded-xl border p-4 shadow-2xs"
+                >
+                  <div className="text-foreground mb-1.5 font-semibold">
+                    {qa.question}
+                  </div>
+                  <div className="text-muted-foreground text-sm leading-relaxed">
+                    {qa.answer}
+                  </div>
+                </div>
+              )
+            )}
+          </div>
+        </BoxSection>
+      </div>
+      <div className="lg:sticky lg:top-6">
+        <div className="border-border bg-card text-card-foreground rounded-xl border p-5 shadow-2xs">
+          <div className="mb-4 flex items-center gap-2.5">
+            <strong className="text-primary text-2xl font-bold">
+              {course.price}
+            </strong>
+            <span className="text-muted-foreground text-sm line-through">
+              {course.sale_price}
+            </span>
+            {course.sale_price > 0 && (
+              <span className="bg-primary/10 text-primary ml-auto inline-block rounded-lg px-2.5 py-1 text-xs font-semibold">
+                {Math.floor((course.price / course.sale_price) * 100)}%
+              </span>
+            )}
+          </div>
+          <h3 className="text-foreground mb-3 text-sm font-semibold">
+            Khóa học gồm có:
+          </h3>
+          <ul className="text-muted-foreground mb-5 flex flex-col gap-2.5 text-sm">
+            <li className="flex items-center gap-2.5">
+              <PlayIcon className="text-primary size-4 shrink-0" />
+              <span>30h học</span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <PlayIcon className="text-primary size-4 shrink-0" />
+              <span>Video Full HD</span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <UsersIcon className="text-primary size-4 shrink-0" />
+              <span>Có nhóm hỗ trợ</span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <StudyIcon className="text-primary size-4 shrink-0" />
+              <span>Tài liệu kèm theo</span>
+            </li>
+          </ul>
+          <Button size="lg" className="w-full font-semibold">
+            Mua khóa học
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+function BoxInfo({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="border-border bg-card text-card-foreground rounded-xl border p-4 shadow-2xs">
+      <h4 className="text-muted-foreground mb-1 text-xs font-medium">
+        {title}
+      </h4>
+      <h3 className="text-foreground text-lg font-bold">{children}</h3>
+    </div>
+  );
+}
+
+function BoxSection({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="mb-8">
+      <h2 className="text-foreground mb-4 text-xl font-bold">{title}</h2>
+      <div>{children}</div>
+    </section>
+  );
+}
+
+export default page;

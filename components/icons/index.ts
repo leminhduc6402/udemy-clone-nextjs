@@ -9,3 +9,4 @@ export { default as CommentIcon } from "./CommentIcon";
 export { default as ClockIcon } from "./ClockIcon";
 export { default as EyeIcon } from "./EyeIcon";
 export { default as StarIcon } from "./StarIcon";
+export { default as UsersIcon } from "./UsersIcon";
