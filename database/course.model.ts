@@ -16,7 +16,7 @@ export interface ICourse extends Document {
   views: number;
   rating: number[];
   info: {
-    requirement: string[];
+    requirements: string[];
     benefits: string[];
     qa: {
       question: string;
@@ -80,7 +80,7 @@ const CourseSchema = new Schema<ICourse>(
       default: [5],
     },
     info: {
-      requirement: {
+      requirements: {
         type: [String],
         default: [],
       },

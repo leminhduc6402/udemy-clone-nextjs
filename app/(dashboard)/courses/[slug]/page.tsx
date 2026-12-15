@@ -20,19 +20,33 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
   });
   if (!data.data) return null;
   const course = data.data;
+  const videoId = course.intro_url?.split("v=")[1];
   return (
     <div className="grid min-h-screen items-start gap-8 lg:grid-cols-[2fr_1fr]">
       <div>
         <div className="border-border bg-card relative mb-6 aspect-video overflow-hidden rounded-xl border shadow-2xs">
-          <Image
-            src={
-              course.image ||
-              "https://images.unsplash.com/photo-1716881763995-097b7a68ea3d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            }
-            alt={course.title || "Course thumbnail"}
-            fill
-            className="h-full w-full object-cover"
-          />
+          {course.intro_url ? (
+            <>
+              <iframe
+                width="853"
+                height="480"
+                src={`https://www.youtube.com/embed/${videoId}`}
+                title="BLACK MYTH WUKONG New Insane Combat Preview and Gameplay Demo | EXCLUSIVE PS5 and PC Launch"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                className="h-full w-full object-fill"
+              ></iframe>
+            </>
+          ) : (
+            <Image
+              src={
+                course.image ||
+                "https://images.unsplash.com/photo-1716881763995-097b7a68ea3d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              }
+              alt={course.title || "Course thumbnail"}
+              fill
+              className="h-full w-full object-cover"
+            />
+          )}
         </div>
         <h1 className="text-foreground mb-6 text-2xl font-bold tracking-tight lg:text-3xl">
           {course?.title}
@@ -52,18 +66,17 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
         </BoxSection>
         <BoxSection title="Yêu cầu">
           <div className="flex flex-col gap-2.5">
-            {course.info.requirements &&
-              course.info.requirements.map((r: string, index: number) => (
-                <div
-                  key={index}
-                  className="border-border bg-card text-card-foreground flex items-start gap-3 rounded-lg border px-4 py-3 text-sm shadow-2xs"
-                >
-                  <span className="bg-primary/15 text-primary mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold">
-                    {index + 1}
-                  </span>
-                  <span className="leading-relaxed">{r}</span>
-                </div>
-              ))}
+            {course.info.requirements.map((r: string, index: number) => (
+              <div
+                key={index}
+                className="border-border bg-card text-card-foreground flex items-start gap-3 rounded-lg border px-4 py-3 text-sm shadow-2xs"
+              >
+                <span className="bg-primary/15 text-primary mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold">
+                  {index + 1}
+                </span>
+                <span className="leading-relaxed">{r}</span>
+              </div>
+            ))}
           </div>
         </BoxSection>
         <BoxSection title="Lợi ích">

@@ -39,7 +39,7 @@ const formSchema = z.object({
   level: z.nativeEnum(ECourseLevel),
   status: z.nativeEnum(ECourseStatus),
   info: z.object({
-    requirement: z.array(z.string()),
+    requirements: z.array(z.string()),
     benefits: z.array(z.string()),
     qa: z.array(
       z.object({
@@ -82,7 +82,7 @@ export default function CourseUpdate({ course }: { course: TCourseItem }) {
       level: course.level ?? ECourseLevel.BEGINNER,
       status: course.status ?? ECourseStatus.PENDING,
       info: {
-        requirement: course.info?.requirement ?? [],
+        requirements: course.info?.requirements ?? [],
         benefits: course.info?.benefits ?? [],
         qa: course.info?.qa ?? [],
       },
@@ -170,12 +170,7 @@ export default function CourseUpdate({ course }: { course: TCourseItem }) {
           label="Youtube URL"
           placeholder="https://youtube.com/abcxyz"
         />
-        <FormNumber
-          name="views"
-          label="Số lượt xem"
-          placeholder="0"
-          min={0}
-        />
+        <FormNumber name="views" label="Số lượt xem" placeholder="0" min={0} />
       </FieldGroup>
 
       <FieldGroup className="grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -195,7 +190,7 @@ export default function CourseUpdate({ course }: { course: TCourseItem }) {
 
       <FieldGroup className="grid grid-cols-1 gap-8 md:grid-cols-2">
         <FormArray
-          name="info.requirement"
+          name="info.requirements"
           label="Yêu cầu khóa học"
           placeholder="Yêu cầu"
           addLabel="Thêm yêu cầu"

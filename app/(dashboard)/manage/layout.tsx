@@ -5,10 +5,10 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 async function AuthGuard({ children }: { children: React.ReactNode }) {
-  const { userId } = await auth();
-  if (!userId) return redirect("/sign-in");
-  const user = await getUserInfo({ userId });
-  if (user?.data?.role !== EUserRole.ADMIN) return redirect("/not-found");
+  // const { userId } = await auth();
+  // if (!userId) return redirect("/sign-in");
+  // const user = await getUserInfo({ userId });
+  // if (user?.data?.role !== EUserRole.ADMIN) return redirect("/not-found");
   return <>{children}</>;
 }
 

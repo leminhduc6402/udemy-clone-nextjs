@@ -65,7 +65,7 @@ export type TUpdateCourse = {
     status: ECourseStatus;
     level: ECourseLevel;
     info: {
-      requirement: string[];
+      requirements: string[];
       benefits: string[];
       qa: {
         question: string;

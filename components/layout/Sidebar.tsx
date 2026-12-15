@@ -11,7 +11,7 @@ export default function Sidebar() {
   const { userId } = useAuth();
   return (
     <Suspense fallback={<div className="w-75" />}>
-      <div className="bg-sidebar text-sidebar-foreground border-sidebar-border flex flex-col border-r px-4 py-2">
+      <div className="bg-sidebar text-sidebar-foreground border-sidebar-border hidden flex-col border-r px-4 py-2 lg:flex">
         <Link href="/" className="mb-5 text-3xl font-bold">
           Educamy
         </Link>
