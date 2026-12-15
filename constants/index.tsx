@@ -2,13 +2,12 @@ import {
   BookOpenIcon,
   CommentIcon,
   ExploreIcon,
-  LoginIcon,
-  LogoutIcon,
   OrderIcon,
   PlayIcon,
   UserGroupIcon,
 } from "@/components/icons";
 import { TMenuItem } from "@/types";
+import { ECourseLevel, ECourseStatus } from "@/types/enum";
 
 export const menuItems: TMenuItem[] = [
   {
@@ -42,3 +41,22 @@ export const menuItems: TMenuItem[] = [
     icon: <CommentIcon className="size-5" />,
   },
 ];
+
+export const COURSE_STATUS_OPTIONS: { label: string; value: ECourseStatus }[] =
+  [
+    { label: "Đã duyệt", value: ECourseStatus.APPROVED },
+    { label: "Chờ duyệt", value: ECourseStatus.PENDING },
+    { label: "Bị từ chối", value: ECourseStatus.REJECTED },
+  ];
+
+export const COURSE_LEVEL_OPTIONS: { label: string; value: ECourseLevel }[] = [
+  { label: "Cơ bản", value: ECourseLevel.BEGINNER },
+  { label: "Trung bình", value: ECourseLevel.INTERMEDIATE },
+  { label: "Nâng cao", value: ECourseLevel.ADVANCED },
+];
+
+export const COURSE_LEVEL_TITLE: Record<ECourseLevel, string> = {
+  [ECourseLevel.BEGINNER]: "Cơ bản",
+  [ECourseLevel.INTERMEDIATE]: "Trung bình",
+  [ECourseLevel.ADVANCED]: "Nâng cao",
+};

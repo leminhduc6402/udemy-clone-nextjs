@@ -20,6 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { toast } from "@/components/ui/toast";
+import { COURSE_LEVEL_OPTIONS, COURSE_STATUS_OPTIONS } from "@/constants";
 import { updateCourse } from "@/lib/actions/course.action";
 import type { TCourseItem } from "@/types";
 import { ECourseLevel, ECourseStatus } from "@/types/enum";
@@ -51,18 +52,6 @@ const formSchema = z.object({
 });
 
 type FormValues = z.infer<typeof formSchema>;
-
-const levelOptions = [
-  { label: "Cơ bản (Beginner)", value: ECourseLevel.BEGINNER },
-  { label: "Trung bình (Intermediate)", value: ECourseLevel.INTERMEDIATE },
-  { label: "Nâng cao (Advanced)", value: ECourseLevel.ADVANCED },
-];
-
-const statusOptions = [
-  { label: "Chờ duyệt", value: ECourseStatus.PENDING },
-  { label: "Đã duyệt", value: ECourseStatus.APPROVED },
-  { label: "Từ chối", value: ECourseStatus.REJECTED },
-];
 
 export default function CourseUpdate({ course }: { course: TCourseItem }) {
   const router = useRouter();
@@ -153,13 +142,13 @@ export default function CourseUpdate({ course }: { course: TCourseItem }) {
         <FormSelect
           name="level"
           label="Trình độ"
-          options={levelOptions}
+          options={COURSE_LEVEL_OPTIONS}
           required
         />
         <FormSelect
           name="status"
           label="Trạng thái"
-          options={statusOptions}
+          options={COURSE_STATUS_OPTIONS}
           required
         />
       </FieldGroup>

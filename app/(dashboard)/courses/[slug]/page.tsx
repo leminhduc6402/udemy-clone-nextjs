@@ -1,7 +1,10 @@
+import NotFound from "@/app/not-found";
 import { PlayIcon, UsersIcon } from "@/components/icons";
 import StudyIcon from "@/components/icons/StudyIcon";
 import { Button } from "@/components/ui/button";
+import { COURSE_LEVEL_TITLE } from "@/constants";
 import { getCourseBySlug } from "@/lib/actions/course.action";
+import { ECourseLevel, ECourseStatus } from "@/types/enum";
 import Image from "next/image";
 
 const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
@@ -20,6 +23,7 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
   });
   if (!data.data) return null;
   const course = data.data;
+  if (course.status !== ECourseStatus.APPROVED) return <NotFound />;
   const videoId = course.intro_url?.split("v=")[1];
   return (
     <div className="grid min-h-screen items-start gap-8 lg:grid-cols-[2fr_1fr]">
@@ -38,10 +42,7 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
             </>
           ) : (
             <Image
-              src={
-                course.image ||
-                "https://images.unsplash.com/photo-1716881763995-097b7a68ea3d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-              }
+              src={course.image || ""}
               alt={course.title || "Course thumbnail"}
               fill
               className="h-full w-full object-cover"
@@ -60,7 +61,9 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <BoxInfo title="Bài học">100</BoxInfo>
             <BoxInfo title="Lượt xem">{course.views ?? 0}</BoxInfo>
-            <BoxInfo title="Trình độ">{course.level || "Cơ bản"}</BoxInfo>
+            <BoxInfo title="Trình độ">
+              {COURSE_LEVEL_TITLE[course.level || ECourseLevel.BEGINNER]}
+            </BoxInfo>
             <BoxInfo title="Thời lượng">100</BoxInfo>
           </div>
         </BoxSection>
