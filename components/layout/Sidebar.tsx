@@ -38,12 +38,17 @@ export default function Sidebar() {
   );
 }
 
-function MenuItem({ url, title, icon }: TMenuItem) {
+export function MenuItem({
+  url,
+  title,
+  icon,
+  onlyIcon,
+}: TMenuItem & { onlyIcon?: boolean }) {
   return (
     <li>
       <ActiveLink url={url}>
         {icon}
-        {title}
+        {!onlyIcon && title}
       </ActiveLink>
     </li>
   );

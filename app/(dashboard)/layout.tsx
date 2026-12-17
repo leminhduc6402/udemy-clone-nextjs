@@ -1,5 +1,6 @@
 import "@/app/globals.css";
-import Sidebar from "@/components/layout/Sidebar";
+import Sidebar, { MenuItem } from "@/components/layout/Sidebar";
+import { menuItems } from "@/constants";
 
 export default function DashboardLayout({
   children,
@@ -7,9 +8,15 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="wrapper grid h-screen w-full lg:grid-cols-[300px_1fr]">
+    <div className="wrapper block h-screen w-full pb-20 lg:grid lg:grid-cols-[300px_1fr] lg:pb-0">
       <Sidebar />
-      <main className="p-5">{children}</main>
+      <ul className="fixed bottom-0 left-0 z-10 flex w-full justify-center gap-5 border-t p-3 lg:hidden">
+        {" "}
+        {menuItems.map((item, index) => (
+          <MenuItem key={index} {...item} onlyIcon />
+        ))}
+      </ul>
+      <main className="min-w-0 p-5">{children}</main>
     </div>
   );
 }

@@ -56,21 +56,6 @@ export type TCreateCourse = {
 
 export type TUpdateCourse = {
   slug: string;
-  updateData: Partial<{
-    title: string;
-    slug: string;
-    description: string;
-    price: number;
-    sale_price: number;
-    status: ECourseStatus;
-    level: ECourseLevel;
-    info: {
-      requirements: string[];
-      benefits: string[];
-      qa: {
-        question: string;
-        answer: string;
-      }[];
-    };
-  }>;
+  updateData: Partial<TCourseItem>;
+  path?: string;
 };

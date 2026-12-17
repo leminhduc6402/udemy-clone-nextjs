@@ -1,7 +1,9 @@
-import React from "react";
+import CourseManage from "@/components/course/CourseManage";
+import { getAllCourse } from "@/lib/actions/course.action";
 
-const page = () => {
-  return <div>Quản lý khóa học</div>;
+const page = async () => {
+  const courses = await getAllCourse();
+  return <CourseManage courses={courses.data || []} />;
 };
 
 export default page;

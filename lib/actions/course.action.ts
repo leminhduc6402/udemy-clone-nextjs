@@ -17,7 +17,7 @@ import type {
 export async function getAllCourse() {
   try {
     await io();
-    connectToDatabase();
+    await connectToDatabase();
 
     const courses = await Course.find();
     return {
@@ -38,7 +38,7 @@ export async function getAllCourse() {
 export async function getCourseBySlug({ slug }: { slug: string }) {
   try {
     await io();
-    connectToDatabase();
+    await connectToDatabase();
 
     const course = await Course.findOne({ slug });
     return {
@@ -134,8 +134,7 @@ export async function updateCourse(
       { new: true }
     );
 
-    revalidatePath("/manage/courses");
-    revalidatePath("/manage/courses/update");
+    revalidatePath(params.path || "/");
 
     return {
       success: true,

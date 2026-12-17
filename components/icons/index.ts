@@ -11,3 +11,7 @@ export { default as EyeIcon } from "./EyeIcon";
 export { default as StarIcon } from "./StarIcon";
 export { default as UsersIcon } from "./UsersIcon";
 export { default as AddIcon } from "./AddIcon";
+export { default as EditIcon } from "./EditIcon";
+export { default as DeleteIcon } from "./DeleteIcon";
+export { default as LeftArrowIcon } from "./LeftArrowIcon";
+export { default as RightArrowIcon } from "./RightArrowIcon";

@@ -1,6 +1,12 @@
 import NotFound from "@/app/not-found";
 import { PlayIcon, UsersIcon } from "@/components/icons";
 import StudyIcon from "@/components/icons/StudyIcon";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { COURSE_LEVEL_TITLE } from "@/constants";
 import { getCourseBySlug } from "@/lib/actions/course.action";
@@ -98,23 +104,24 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
           </div>
         </BoxSection>
         <BoxSection title="Q.A">
-          <div className="flex flex-col gap-3">
+          <Accordion multiple className="gap-3">
             {course.info.qa.map(
               (qa: { question: string; answer: string }, index: number) => (
-                <div
+                <AccordionItem
                   key={index}
-                  className="border-border bg-card rounded-xl border p-4 shadow-2xs"
+                  value={`qa-${index}`}
+                  className="border-border bg-card rounded-xl border px-4 shadow-2xs not-last:border-b"
                 >
-                  <div className="text-foreground mb-1.5 font-semibold">
+                  <AccordionTrigger className="text-foreground py-4 text-base font-semibold hover:no-underline">
                     {qa.question}
-                  </div>
-                  <div className="text-muted-foreground text-sm leading-relaxed">
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground pb-4 text-sm leading-relaxed">
                     {qa.answer}
-                  </div>
-                </div>
+                  </AccordionContent>
+                </AccordionItem>
               )
             )}
-          </div>
+          </Accordion>
         </BoxSection>
       </div>
       <div className="lg:sticky lg:top-6">
