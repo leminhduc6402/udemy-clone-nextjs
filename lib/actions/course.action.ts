@@ -5,6 +5,8 @@ import { revalidatePath } from "next/cache";
 import { io } from "next/cache";
 
 import Course from "@/database/course.model";
+import Lecture from "@/database/lecture.model";
+import Lesson from "@/database/lesson.model";
 import User from "@/database/user.model";
 import { connectToDatabase } from "@/lib/mongoose";
 import type {
@@ -40,7 +42,18 @@ export async function getCourseBySlug({ slug }: { slug: string }) {
     await io();
     await connectToDatabase();
 
-    const course = await Course.findOne({ slug });
+    const course = await Course.findOne({ slug }).populate({
+      path: "lectures",
+      model: Lecture,
+      select: "_id title order lessons",
+      match: { _destroy: false },
+      populate: {
+        path: "lessons",
+        model: Lesson,
+        select: "_id title slug order duration video_url content type",
+        match: { _destroy: false },
+      },
+    });
     return {
       success: true,
       data: JSON.parse(JSON.stringify(course)) as TCourseItem,

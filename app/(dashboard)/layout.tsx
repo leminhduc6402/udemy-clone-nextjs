@@ -8,7 +8,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="wrapper block h-screen w-full pb-20 lg:grid lg:grid-cols-[300px_1fr] lg:pb-0">
+    <div className="wrapper block h-screen w-full pb-20 lg:grid lg:grid-cols-[270px_1fr] lg:pb-0">
       <Sidebar />
       <ul className="fixed bottom-0 left-0 z-10 flex w-full justify-center gap-5 border-t p-3 lg:hidden">
         {" "}

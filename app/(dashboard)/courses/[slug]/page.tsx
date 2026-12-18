@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { COURSE_LEVEL_TITLE } from "@/constants";
 import { getCourseBySlug } from "@/lib/actions/course.action";
+import { TLectureItem } from "@/types";
 import { ECourseLevel, ECourseStatus } from "@/types/enum";
 import Image from "next/image";
 
@@ -24,15 +25,20 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
       </div>
     );
   }
+
   const data = await getCourseBySlug({
     slug,
   });
+
   if (!data.data) return null;
   const course = data.data;
+  const lectures = course.lectures || [];
+
   if (course.status !== ECourseStatus.APPROVED) return <NotFound />;
   const videoId = course.intro_url?.split("v=")[1];
+
   return (
-    <div className="grid min-h-screen items-start gap-8 lg:grid-cols-[2fr_1fr]">
+    <div className="grid min-h-screen items-start gap-5 lg:grid-cols-[2fr_1fr]">
       <div>
         <div className="border-border bg-card relative mb-6 aspect-video overflow-hidden rounded-xl border shadow-2xs">
           {course.intro_url ? (
@@ -73,6 +79,24 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
             <BoxInfo title="Thời lượng">100</BoxInfo>
           </div>
         </BoxSection>
+
+        <BoxSection title="Nội dung khóa học">
+          <div className="flex flex-col gap-5">
+            {lectures.map((lecture: TLectureItem) => (
+              <Accordion className="w-full" key={lecture._id}>
+                <AccordionItem value={lecture._id}>
+                  <AccordionTrigger>
+                    <div className="flex w-full items-center justify-between gap-3 pr-5">
+                      <div>{lecture.title}</div>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent></AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            ))}
+          </div>
+        </BoxSection>
+
         <BoxSection title="Yêu cầu">
           <div className="flex flex-col gap-2.5">
             {course.info.requirements.map((r: string, index: number) => (
@@ -88,6 +112,7 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
             ))}
           </div>
         </BoxSection>
+
         <BoxSection title="Lợi ích">
           <div className="flex flex-col gap-2.5">
             {course.info.benefits.map((r: string, index: number) => (
@@ -103,6 +128,7 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
             ))}
           </div>
         </BoxSection>
+
         <BoxSection title="Q.A">
           <Accordion multiple className="gap-3">
             {course.info.qa.map(

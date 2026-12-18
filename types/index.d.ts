@@ -44,7 +44,7 @@ export type TCourseItem = {
       answer: string;
     }[];
   };
-  lectures: string[];
+  lectures: TLectureItem[];
   _destroy: boolean;
   created_at: string;
 };
@@ -58,4 +58,52 @@ export type TUpdateCourse = {
   slug: string;
   updateData: Partial<TCourseItem>;
   path?: string;
+};
+
+export type TLectureItem = {
+  _id: string;
+  course: string;
+  title: string;
+  order: number;
+  _destroy: boolean;
+  created_at: string;
+  lessons: TLessonItem[];
+};
+
+export type TCreateLecture = {
+  course: string;
+  title?: string;
+  order?: number;
+  path?: string;
+};
+
+export type TUpdateLecture = {
+  lectureId: string;
+  updateData: {
+    title?: string;
+    order?: number;
+    _destroy?: boolean;
+    path?: string;
+  };
+};
+
+export type TCreateLesson = {
+  lecture: string;
+  course: string;
+  title?: string;
+  order?: number;
+  path?: string;
+  slug?: string;
+};
+
+export type TLessonItem = {
+  _id: string;
+  lecture: string;
+  course: string;
+  title?: string;
+  order?: number;
+  path?: string;
+  slug?: string;
+  _destroy: boolean;
+  created_at: string;
 };

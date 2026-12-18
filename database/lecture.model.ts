@@ -40,6 +40,6 @@ const LectureSchema = new Schema<ILecture>(
   },
   { timestamps: true }
 );
-const Lecture = models.Lecture || model<ILecture>("Course", LectureSchema);
+const Lecture = models.Lecture || model<ILecture>("Lecture", LectureSchema);
 
 export default Lecture;
