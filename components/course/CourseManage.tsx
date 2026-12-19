@@ -6,14 +6,14 @@ import { cn } from "cn";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  AddIcon,
-  BookOpenIcon,
-  DeleteIcon,
-  EditIcon,
-  EyeIcon,
-  LeftArrowIcon,
-  RightArrowIcon,
-} from "../icons";
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import Heading from "../typography/Heading";
 import {
   Empty,
@@ -81,7 +81,7 @@ const CourseManage = ({ courses }: { courses: TCourseItem[] }) => {
         href="/manage/courses/new"
         className="bg-primary text-primary-foreground fixed right-5 bottom-5 flex size-10 items-center justify-center rounded-full"
       >
-        <AddIcon className="size-6" />
+        <Plus className="size-6" />
       </Link>
       <div className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
         <Heading>Quản lý khóa học</Heading>
@@ -93,7 +93,7 @@ const CourseManage = ({ courses }: { courses: TCourseItem[] }) => {
         <Empty className="border py-12">
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <BookOpenIcon />
+              <BookOpen />
             </EmptyMedia>
             <EmptyTitle>Chưa có khóa học nào</EmptyTitle>
             <EmptyDescription>
@@ -133,7 +133,7 @@ const CourseManage = ({ courses }: { courses: TCourseItem[] }) => {
                           />
                         ) : (
                           <div className="bg-muted text-muted-foreground flex size-20 shrink-0 items-center justify-center rounded-lg">
-                            <BookOpenIcon className="size-6" />
+                            <BookOpen className="size-6" />
                           </div>
                         )}
                         <div className="flex flex-col gap-1">
@@ -175,20 +175,20 @@ const CourseManage = ({ courses }: { courses: TCourseItem[] }) => {
                           target="_blank"
                           className={COMMON_CLASSNAME.action}
                         >
-                          <EyeIcon />
+                          <Eye />
                         </Link>
                         <Link
                           href={`/manage/courses/update?slug=${course.slug}`}
                           className={COMMON_CLASSNAME.action}
                         >
-                          <EditIcon />
+                          <Pencil />
                         </Link>
                         <button
                           type="button"
                           onClick={() => handleDelete(course.slug)}
                           className={COMMON_CLASSNAME.action}
                         >
-                          <DeleteIcon />
+                          <Trash2 />
                         </button>
                       </div>
                     </TableCell>
@@ -199,10 +199,10 @@ const CourseManage = ({ courses }: { courses: TCourseItem[] }) => {
           </Table>
           <div className="mt-5 flex justify-end gap-3">
             <Button className="">
-              <LeftArrowIcon />
+              <ChevronLeft />
             </Button>
             <Button className="">
-              <RightArrowIcon />
+              <ChevronRight />
             </Button>
           </div>
         </>

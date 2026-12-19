@@ -1,6 +1,5 @@
 import NotFound from "@/app/not-found";
-import { PlayIcon, UsersIcon } from "@/components/icons";
-import StudyIcon from "@/components/icons/StudyIcon";
+import { GraduationCap, Play, Users } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -170,19 +169,19 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
           </h3>
           <ul className="text-muted-foreground mb-5 flex flex-col gap-2.5 text-sm">
             <li className="flex items-center gap-2.5">
-              <PlayIcon className="text-primary size-4 shrink-0" />
+              <Play className="text-primary size-4 shrink-0" />
               <span>30h học</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <PlayIcon className="text-primary size-4 shrink-0" />
+              <Play className="text-primary size-4 shrink-0" />
               <span>Video Full HD</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <UsersIcon className="text-primary size-4 shrink-0" />
+              <Users className="text-primary size-4 shrink-0" />
               <span>Có nhóm hỗ trợ</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <StudyIcon className="text-primary size-4 shrink-0" />
+              <GraduationCap className="text-primary size-4 shrink-0" />
               <span>Tài liệu kèm theo</span>
             </li>
           </ul>

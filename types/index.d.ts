@@ -102,8 +102,25 @@ export type TLessonItem = {
   course: string;
   title?: string;
   order?: number;
+  duration?: number;
+  video_url?: string;
+  content?: string;
   path?: string;
   slug?: string;
   _destroy: boolean;
   created_at: string;
+};
+
+export type TUpdateLesson = {
+  lessonId: string;
+  updateData: {
+    title?: string;
+    slug?: string;
+    order?: number;
+    duration?: number;
+    video_url?: string;
+    content?: string;
+    _destroy?: boolean;
+  };
+  path?: string;
 };

@@ -5,7 +5,7 @@ import { TMenuItem } from "@/types";
 import { Suspense } from "react";
 import { ActiveLink, ModeToggle } from "../common";
 import { useAuth, UserButton } from "@clerk/nextjs";
-import { LoginIcon } from "../icons";
+import { LogIn } from "lucide-react";
 
 export default function Sidebar() {
   const { userId } = useAuth();
@@ -27,7 +27,7 @@ export default function Sidebar() {
               href="/sign-in"
               className="bg-primary flex size-8 items-center justify-center rounded-lg text-white"
             >
-              <LoginIcon className="size-5" />
+              <LogIn className="size-5" />
             </Link>
           ) : (
             <UserButton />

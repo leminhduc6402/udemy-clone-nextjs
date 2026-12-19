@@ -2,7 +2,7 @@
 
 import Course from "@/database/course.model";
 import { connectToDatabase } from "../mongoose";
-import { TCreateLesson } from "@/types";
+import { TCreateLesson, TUpdateLesson } from "@/types";
 import Lecture from "@/database/lecture.model";
 import Lesson from "@/database/lesson.model";
 import { revalidatePath } from "next/cache";
@@ -23,7 +23,7 @@ export const createLesson = async (params: TCreateLesson) => {
 
     const newLesson = await Lesson.create(params);
     findLecture.lessons.push(newLesson._id);
-    findLecture.save();
+    await findLecture.save();
 
     revalidatePath(params.path || "/");
 
@@ -33,9 +33,20 @@ export const createLesson = async (params: TCreateLesson) => {
   }
 };
 
-// export const updateLesson = async (lessonId: string, data: any) => {
-//   try {
-//   } catch (error) {
-//     console.log(error);
-//   }
-// };
+export const updateLesson = async (params: TUpdateLesson) => {
+  try {
+    await connectToDatabase();
+    await Lesson.findByIdAndUpdate(params.lessonId, params.updateData, {
+      new: true,
+    });
+    revalidatePath(params.path || "/");
+    return {
+      success: true,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Có lỗi xảy ra",
+    };
+  }
+};

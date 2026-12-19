@@ -1,11 +1,11 @@
 import {
-  BookOpenIcon,
-  CommentIcon,
-  ExploreIcon,
-  OrderIcon,
-  PlayIcon,
-  UserGroupIcon,
-} from "@/components/icons";
+  BookOpen,
+  Compass,
+  MessageSquare,
+  Play,
+  ShoppingBag,
+  Users,
+} from "lucide-react";
 import { TMenuItem } from "@/types";
 import { ECourseLevel, ECourseStatus } from "@/types/enum";
 
@@ -13,32 +13,32 @@ export const menuItems: TMenuItem[] = [
   {
     url: "/",
     title: "Khám phá",
-    icon: <ExploreIcon className="size-5" />,
+    icon: <Compass className="size-5" />,
   },
   {
     url: "/study",
     title: "Khóa học của tôi",
-    icon: <PlayIcon className="size-5" />,
+    icon: <Play className="size-5" />,
   },
   {
     url: "/manage/courses",
     title: "Quản lý khóa học",
-    icon: <BookOpenIcon className="size-5" />,
+    icon: <BookOpen className="size-5" />,
   },
   {
     url: "/manage/users",
     title: "Quản lý người dùng",
-    icon: <UserGroupIcon className="size-5" />,
+    icon: <Users className="size-5" />,
   },
   {
     url: "/manage/orders",
     title: "Quản lý đơn hàng",
-    icon: <OrderIcon className="size-5" />,
+    icon: <ShoppingBag className="size-5" />,
   },
   {
     url: "/manage/comments",
     title: "Quản lý bình luận",
-    icon: <CommentIcon className="size-5" />,
+    icon: <MessageSquare className="size-5" />,
   },
 ];
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpenIcon, ClockIcon, EyeIcon, StarIcon } from "../icons";
+import { BookOpen, Clock, Eye, Star } from "lucide-react";
 import { TCourseItem } from "@/types";
 
 const CourseItem = ({ course }: { course: TCourseItem }) => {
@@ -17,15 +17,15 @@ const CourseItem = ({ course }: { course: TCourseItem }) => {
   const courseInfo = [
     {
       title: course?.views || 0,
-      icon: <EyeIcon className="size-4 shrink-0" />,
+      icon: <Eye className="size-4 shrink-0" />,
     },
     {
       title: averageRating,
-      icon: <StarIcon className="size-4 shrink-0 text-yellow-400" />,
+      icon: <Star className="size-4 shrink-0 text-yellow-400" />,
     },
     {
       title: "30h30p",
-      icon: <ClockIcon className="size-4 shrink-0" />,
+      icon: <Clock className="size-4 shrink-0" />,
     },
   ];
 
@@ -46,7 +46,7 @@ const CourseItem = ({ course }: { course: TCourseItem }) => {
           />
         ) : (
           <div className="bg-muted text-muted-foreground flex h-full w-full items-center justify-center">
-            <BookOpenIcon className="size-10" />
+            <BookOpen className="size-10" />
           </div>
         )}
         <span className="absolute top-2.5 right-2.5 rounded-full bg-emerald-500 px-2.5 py-0.5 text-xs font-medium text-white sm:top-3 sm:right-3 sm:px-3 sm:py-1">
