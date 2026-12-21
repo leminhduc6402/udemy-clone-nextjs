@@ -8,7 +8,7 @@ import { z } from "zod";
 import {
   FormInput,
   FormNumber,
-  FormTextarea,
+  FormRichText,
   FormWrapper,
 } from "@/components/common/form";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ import { FieldGroup } from "@/components/ui/field";
 import { toast } from "@/components/ui/toast";
 import { updateLesson } from "@/lib/actions/lesson.action";
 import type { TLessonItem } from "@/types";
+import Link from "next/link";
 
 const formSchema = z.object({
   slug: z.string().min(1, "Đường dẫn không được để trống"),
@@ -112,17 +113,19 @@ const LessonItemUpdate = ({
         />
       </FieldGroup>
 
-      <FormTextarea
+      <FormRichText
         name="content"
         label="Nội dung bài học"
         placeholder="Nhập nội dung, ghi chú hoặc tài liệu cho bài học..."
-        rows={5}
       />
 
-      <div className="flex justify-end">
+      <div className="flex items-center justify-end gap-4">
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Đang cập nhật..." : "Cập nhật"}
         </Button>
+        <Link href="/" className="text-sm text-slate-500 no-underline!">
+          Xem trước
+        </Link>
       </div>
     </FormWrapper>
   );

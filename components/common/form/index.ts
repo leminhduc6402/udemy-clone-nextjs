@@ -6,6 +6,7 @@ export { FormImageUpload } from "./FormImageUpload";
 export { FormInput } from "./FormInput";
 export { FormNumber } from "./FormNumber";
 export { FormQAArray } from "./FormQAArray";
+export { FormRichText } from "./FormRichText";
 export { FormSelect } from "./FormSelect";
 export { FormSwitch } from "./FormSwitch";
 export { FormTextarea } from "./FormTextarea";

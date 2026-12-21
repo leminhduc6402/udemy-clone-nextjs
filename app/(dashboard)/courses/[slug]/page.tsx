@@ -1,5 +1,12 @@
 import NotFound from "@/app/not-found";
-import { GraduationCap, Play, Users } from "lucide-react";
+import {
+  CirclePlay,
+  Clock,
+  GraduationCap,
+  Lock,
+  Play,
+  Users,
+} from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -32,6 +39,29 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
   if (!data.data) return null;
   const course = data.data;
   const lectures = course.lectures || [];
+  const totalLessons = lectures.reduce(
+    (sum, lecture) => sum + (lecture.lessons?.length || 0),
+    0
+  );
+  const totalDuration = lectures.reduce(
+    (sum, lecture) =>
+      sum +
+      (lecture.lessons?.reduce(
+        (lessonSum, lesson) => lessonSum + (lesson.duration || 0),
+        0
+      ) || 0),
+    0
+  );
+
+  const formatDuration = (minutes: number) => {
+    if (!minutes) return "0 phút";
+    if (minutes < 60) return `${minutes} phút`;
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    return remainingMinutes > 0
+      ? `${hours} giờ ${remainingMinutes} phút`
+      : `${hours} giờ`;
+  };
 
   if (course.status !== ECourseStatus.APPROVED) return <NotFound />;
   const videoId = course.intro_url?.split("v=")[1];
@@ -70,30 +100,116 @@ const page = async ({ params }: { params: Promise<{ slug?: string }> }) => {
         </BoxSection>
         <BoxSection title="Thông tin">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <BoxInfo title="Bài học">100</BoxInfo>
+            <BoxInfo title="Bài học">{totalLessons}</BoxInfo>
             <BoxInfo title="Lượt xem">{course.views ?? 0}</BoxInfo>
             <BoxInfo title="Trình độ">
               {COURSE_LEVEL_TITLE[course.level || ECourseLevel.BEGINNER]}
             </BoxInfo>
-            <BoxInfo title="Thời lượng">100</BoxInfo>
+            <BoxInfo title="Thời lượng">{formatDuration(totalDuration)}</BoxInfo>
           </div>
         </BoxSection>
 
         <BoxSection title="Nội dung khóa học">
-          <div className="flex flex-col gap-5">
-            {lectures.map((lecture: TLectureItem) => (
-              <Accordion className="w-full" key={lecture._id}>
-                <AccordionItem value={lecture._id}>
-                  <AccordionTrigger>
-                    <div className="flex w-full items-center justify-between gap-3 pr-5">
-                      <div>{lecture.title}</div>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent></AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            ))}
+          <div className="text-muted-foreground mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+            <span>
+              <strong className="text-foreground font-semibold">
+                {lectures.length}
+              </strong>{" "}
+              chương
+            </span>
+            <span>•</span>
+            <span>
+              <strong className="text-foreground font-semibold">
+                {totalLessons}
+              </strong>{" "}
+              bài học
+            </span>
+            <span>•</span>
+            <span>
+              Thời lượng{" "}
+              <strong className="text-foreground font-semibold">
+                {formatDuration(totalDuration)}
+              </strong>
+            </span>
           </div>
+
+          {lectures.length > 0 ? (
+            <Accordion
+              multiple
+              defaultValue={lectures[0]?._id ? [lectures[0]._id] : []}
+              className="flex flex-col gap-3"
+            >
+              {lectures.map((lecture: TLectureItem, lectureIndex: number) => {
+                const lessonCount = lecture.lessons?.length || 0;
+                const chapterDuration =
+                  lecture.lessons?.reduce(
+                    (sum, lesson) => sum + (lesson.duration || 0),
+                    0
+                  ) || 0;
+
+                return (
+                  <AccordionItem key={lecture._id} value={lecture._id}>
+                    <AccordionTrigger>
+                      <div className="flex w-full items-center justify-between gap-3 pr-4">
+                        <div className="flex items-center gap-3">
+                          <span className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold tabular-nums">
+                            {String(lectureIndex + 1).padStart(2, "0")}
+                          </span>
+                          <span className="text-foreground font-semibold">
+                            {lecture.title}
+                          </span>
+                        </div>
+                        <span className="text-muted-foreground hidden shrink-0 text-xs font-medium whitespace-nowrap sm:inline-block">
+                          {lessonCount} bài học
+                          {chapterDuration > 0 &&
+                            ` • ${formatDuration(chapterDuration)}`}
+                        </span>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      {lecture.lessons && lecture.lessons.length > 0 ? (
+                        <div className="divide-border/50 flex flex-col divide-y">
+                          {lecture.lessons.map((lesson, lessonIndex) => (
+                            <div
+                              key={lesson._id}
+                              className="hover:bg-muted/50 flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors"
+                            >
+                              <div className="flex min-w-0 items-center gap-3">
+                                <CirclePlay className="text-primary/80 size-4 shrink-0" />
+                                <span className="text-muted-foreground text-xs font-medium tabular-nums">
+                                  {lectureIndex + 1}.{lessonIndex + 1}
+                                </span>
+                                <span className="text-foreground truncate text-sm">
+                                  {lesson.title}
+                                </span>
+                              </div>
+                              <div className="text-muted-foreground flex shrink-0 items-center gap-3 text-xs tabular-nums">
+                                {(lesson.duration ?? 0) > 0 && (
+                                  <span className="flex items-center gap-1">
+                                    <Clock className="size-3.5" />
+                                    {lesson.duration} phút
+                                  </span>
+                                )}
+                                <Lock className="text-muted-foreground/60 size-3.5 shrink-0" />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-muted-foreground py-2 text-center text-sm">
+                          Chưa có bài học nào trong chương này.
+                        </p>
+                      )}
+                    </AccordionContent>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
+          ) : (
+            <div className="border-border bg-card text-muted-foreground rounded-xl border p-6 text-center text-sm">
+              Nội dung khóa học đang được cập nhật.
+            </div>
+          )}
         </BoxSection>
 
         <BoxSection title="Yêu cầu">
