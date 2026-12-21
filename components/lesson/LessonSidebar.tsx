@@ -31,9 +31,11 @@ const LessonSidebar = ({
     )?._id ?? lectures[0]?._id;
 
   return (
-    <aside className="lg:sticky lg:top-5">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-foreground text-lg font-bold">Nội dung khóa học</h2>
+    <aside className="xl:sticky xl:top-5 xl:max-h-[calc(100vh-2.5rem)] xl:overflow-y-auto xl:pr-1">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-foreground text-base font-bold sm:text-lg">
+          Nội dung khóa học
+        </h2>
         <span className="text-muted-foreground text-xs font-medium">
           {lectures.length} chương • {totalLessons} bài
         </span>
