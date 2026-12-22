@@ -124,3 +124,19 @@ export type TUpdateLesson = {
   };
   path?: string;
 };
+
+export type THistoryItem = {
+  _id: string;
+  user: string;
+  course: string;
+  lesson: string;
+  createdAt: string;
+  _destroy: boolean;
+};
+
+export type TCreateHistory = {
+  course: string;
+  lesson: string;
+  checked: boolean | string;
+  path?: string;
+};

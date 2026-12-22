@@ -2,6 +2,7 @@ import LessonNavigation from "@/components/lesson/LessonNavigation";
 import LessonSidebar from "@/components/lesson/LessonSidebar";
 import Heading from "@/components/typography/Heading";
 import { getCourseBySlug } from "@/lib/actions/course.action";
+import { getHistoriesByCourse } from "@/lib/actions/history.action";
 import { getLessonBySlug } from "@/lib/actions/lesson.action";
 import { BookOpen, Clock, Layers } from "lucide-react";
 import Link from "next/link";
@@ -25,10 +26,15 @@ export default async function LessonPage({
   if (!course || !slug || !findCourse?.data) {
     notFound();
   }
-  const lessonDetail = await getLessonBySlug({
-    slug,
-    course: findCourse.data._id,
-  });
+  const [lessonDetail, histories] = await Promise.all([
+    getLessonBySlug({
+      slug,
+      course: findCourse.data._id,
+    }),
+    getHistoriesByCourse({
+      course: findCourse.data._id,
+    }),
+  ]);
   if (!lessonDetail?.data) {
     notFound();
   }
@@ -138,6 +144,7 @@ export default async function LessonPage({
             course={course}
             lectures={lectures}
             currentLessonSlug={slug}
+            histories={histories ?? []}
           />
         </div>
       </div>

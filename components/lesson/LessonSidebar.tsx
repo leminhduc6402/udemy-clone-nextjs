@@ -4,21 +4,22 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { IHistory } from "@/database/history.model";
 import type { TLectureItem } from "@/types";
-import { cn } from "cn";
-import { CirclePlay, Clock } from "lucide-react";
-import Link from "next/link";
+import LessonItem from "./LessonItem";
 
 type LessonSidebarProps = {
   course: string;
   lectures: TLectureItem[];
   currentLessonSlug: string;
+  histories: IHistory[];
 };
 
 const LessonSidebar = ({
   course,
   lectures,
   currentLessonSlug,
+  histories,
 }: LessonSidebarProps) => {
   const totalLessons = lectures.reduce(
     (sum, lecture) => sum + (lecture.lessons?.length || 0),
@@ -32,13 +33,15 @@ const LessonSidebar = ({
 
   return (
     <aside className="xl:sticky xl:top-5 xl:max-h-[calc(100vh-2.5rem)] xl:overflow-y-auto xl:pr-1">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-foreground text-base font-bold sm:text-lg">
-          Nội dung khóa học
-        </h2>
-        <span className="text-muted-foreground text-xs font-medium">
-          {lectures.length} chương • {totalLessons} bài
-        </span>
+      <div className="mb-3 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-foreground text-base font-bold sm:text-lg">
+            Nội dung khóa học
+          </h2>
+          <span className="text-muted-foreground text-xs font-medium">
+            {lectures.length} chương • {totalLessons} bài
+          </span>
+        </div>
       </div>
 
       {lectures.length > 0 ? (
@@ -70,41 +73,23 @@ const LessonSidebar = ({
                 <AccordionContent className="pt-2 pb-2.5">
                   {lecture.lessons && lecture.lessons.length > 0 ? (
                     <div className="flex flex-col gap-1">
-                      {lecture.lessons.map((lesson, lessonIndex) => {
-                        const isActive = lesson.slug === currentLessonSlug;
-                        return (
-                          <Link
-                            key={lesson._id}
-                            href={`/${course}/lesson?slug=${lesson.slug}`}
-                            className={cn(
-                              "flex items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-sm no-underline! transition-colors",
-                              isActive
-                                ? "bg-primary/10 text-primary font-semibold"
-                                : "text-foreground hover:bg-muted/60"
-                            )}
-                          >
-                            <div className="flex min-w-0 items-center gap-2.5">
-                              <CirclePlay
-                                className={cn(
-                                  "size-4 shrink-0",
-                                  isActive
-                                    ? "text-primary"
-                                    : "text-muted-foreground"
-                                )}
-                              />
-                              <span className="truncate">
-                                {lessonIndex + 1}. {lesson.title}
-                              </span>
-                            </div>
-                            {(lesson.duration ?? 0) > 0 && (
-                              <span className="text-muted-foreground flex shrink-0 items-center gap-1 text-xs tabular-nums">
-                                <Clock className="size-3" />
-                                {lesson.duration}p
-                              </span>
-                            )}
-                          </Link>
-                        );
-                      })}
+                      {lecture.lessons.map((lesson) => (
+                        <LessonItem
+                          key={lesson._id}
+                          lesson={lesson}
+                          course={course}
+                          url={
+                            !course
+                              ? ""
+                              : `/${course}/lesson?slug=${lesson.slug}`
+                          }
+                          isActive={lesson.slug === currentLessonSlug}
+                          isChecked={histories.some(
+                            (el) =>
+                              el.lesson.toString() === lesson._id.toString()
+                          )}
+                        />
+                      ))}
                     </div>
                   ) : (
                     <p className="text-muted-foreground py-2 text-center text-xs">

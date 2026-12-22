@@ -50,7 +50,7 @@ export async function getCourseBySlug({ slug }: { slug: string }) {
       populate: {
         path: "lessons",
         model: Lesson,
-        select: "_id title slug order duration video_url content type",
+        select: "_id title slug course order duration video_url content type",
         match: { _destroy: false },
       },
     });
