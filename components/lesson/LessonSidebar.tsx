@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Progress } from "@/components/ui/progress";
 import { IHistory } from "@/database/history.model";
 import type { TLectureItem } from "@/types";
 import LessonItem from "./LessonItem";
@@ -21,10 +22,16 @@ const LessonSidebar = ({
   currentLessonSlug,
   histories,
 }: LessonSidebarProps) => {
-  const totalLessons = lectures.reduce(
-    (sum, lecture) => sum + (lecture.lessons?.length || 0),
-    0
+  const allLessons = lectures.flatMap((lecture) => lecture.lessons || []);
+  const totalLessons = allLessons.length;
+  const completedLessonIds = new Set(
+    histories.map((item) => item.lesson.toString())
   );
+  const completedLessons = allLessons.filter((lesson) =>
+    completedLessonIds.has(lesson._id.toString())
+  ).length;
+  const progressPercent =
+    totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
 
   const activeLectureId =
     lectures.find((lecture) =>
@@ -41,6 +48,18 @@ const LessonSidebar = ({
           <span className="text-muted-foreground text-xs font-medium">
             {lectures.length} chương • {totalLessons} bài
           </span>
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-muted-foreground font-medium">
+              Tiến độ: {completedLessons}/{totalLessons} bài
+            </span>
+            <span className="text-primary font-semibold tabular-nums">
+              {progressPercent}%
+            </span>
+          </div>
+          <Progress value={progressPercent} />
         </div>
       </div>
 

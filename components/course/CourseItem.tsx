@@ -3,7 +3,17 @@ import Link from "next/link";
 import { BookOpen, Clock, Eye, Star } from "lucide-react";
 import { TCourseItem } from "@/types";
 
-const CourseItem = ({ course }: { course: TCourseItem }) => {
+type CourseItemProps = {
+  course: TCourseItem;
+  cta?: string;
+  url?: string;
+  isOwned?: boolean;
+};
+
+const CourseItem = ({ course, cta, url, isOwned }: CourseItemProps) => {
+  const courseUrl =
+    url || (isOwned ? `/${course?.slug}/lesson` : `/courses/${course?.slug}`);
+  const ctaLabel = cta || (isOwned ? "Tiếp tục học" : "Xem chi tiết");
   const averageRating =
     course?.rating?.length > 0
       ? Number(
@@ -77,10 +87,10 @@ const CourseItem = ({ course }: { course: TCourseItem }) => {
           </div>
 
           <Link
-            href={`/courses/${course?.slug}`}
+            href={courseUrl}
             className="bg-primary hover:bg-primary/90 flex w-full items-center justify-center rounded-lg py-2.5 text-sm font-semibold text-white transition-colors sm:py-3 sm:text-base"
           >
-            Xem chi tiết
+            {ctaLabel}
           </Link>
         </div>
       </div>

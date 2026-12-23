@@ -37,7 +37,7 @@ const LessonItem = ({
           course: lesson.course,
           lesson: lesson._id,
           checked: nextChecked,
-          path: `/${course}/lesson`,
+          path: url,
         });
 
         if (!res?.success) {
@@ -104,7 +104,7 @@ const LessonItem = ({
               optimisticChecked && !isActive && "text-muted-foreground"
             )}
           >
-            {lesson.order || 0 + 1}. {lesson.title}
+            {lesson.title}
           </span>
         </div>
         {(lesson.duration ?? 0) > 0 && (

@@ -9,22 +9,43 @@ import { revalidatePath } from "next/cache";
 
 export async function createHistory(params: TCreateHistory) {
   try {
-    connectToDatabase();
+    await connectToDatabase();
     const { userId } = await auth();
+    if (!userId) {
+      return {
+        success: false,
+        message: "Vui lòng đăng nhập để lưu tiến độ.",
+      };
+    }
+    if (!params.course || !params.lesson) {
+      return {
+        success: false,
+        message: "Thiếu thông tin khóa học hoặc bài học.",
+      };
+    }
+
     const findUser = await User.findOne({ clerkId: userId });
-    if (!findUser) return;
+    if (!findUser) {
+      return {
+        success: false,
+        message: "Không tìm thấy thông tin người dùng.",
+      };
+    }
+
+    const filter = {
+      course: params.course,
+      lesson: params.lesson,
+      user: findUser._id,
+    };
+
     if (params.checked) {
-      await History.create({
-        course: params.course,
-        lesson: params.lesson,
-        user: findUser._id,
-      });
+      await History.findOneAndUpdate(
+        filter,
+        { $setOnInsert: filter },
+        { upsert: true }
+      );
     } else {
-      await History.findOneAndDelete({
-        course: params.course,
-        lesson: params.lesson,
-        user: findUser._id,
-      });
+      await History.deleteMany(filter);
     }
     revalidatePath(params.path || "/");
     return {
@@ -37,13 +58,19 @@ export async function createHistory(params: TCreateHistory) {
     };
   }
 }
+
 export async function getHistoriesByCourse(params: {
   course: string;
 }): Promise<IHistory[] | undefined> {
   try {
-    connectToDatabase();
+    await connectToDatabase();
+    const { userId } = await auth();
+    if (!userId) return [];
+    const findUser = await User.findOne({ clerkId: userId });
+    if (!findUser) return [];
     const histories = await History.find({
       course: params.course,
+      user: findUser._id,
     });
     return histories;
   } catch (error) {

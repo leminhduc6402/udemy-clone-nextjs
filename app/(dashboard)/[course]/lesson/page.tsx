@@ -3,10 +3,14 @@ import LessonSidebar from "@/components/lesson/LessonSidebar";
 import Heading from "@/components/typography/Heading";
 import { getCourseBySlug } from "@/lib/actions/course.action";
 import { getHistoriesByCourse } from "@/lib/actions/history.action";
-import { getLessonBySlug } from "@/lib/actions/lesson.action";
+import { getUserInfo } from "@/lib/actions/user.action";
+import { extractYoutubeId } from "@/lib/utils";
+import { EUserRole } from "@/types/enum";
+import { auth } from "@clerk/nextjs/server";
 import { BookOpen, Clock, Layers } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 type LessonPageProps = {
   params: Promise<{
@@ -17,42 +21,107 @@ type LessonPageProps = {
   }>;
 };
 
+export async function generateMetadata({
+  params,
+  searchParams,
+}: LessonPageProps): Promise<Metadata> {
+  const [{ course }, { slug }] = await Promise.all([params, searchParams]);
+  if (!course) {
+    return { title: "Bài học" };
+  }
+
+  const findCourse = await getCourseBySlug({ slug: course });
+  if (!findCourse?.data) {
+    return { title: "Không tìm thấy khóa học" };
+  }
+
+  const allLessons = (findCourse.data.lectures || []).flatMap(
+    (lecture) => lecture.lessons || []
+  );
+  const currentLesson = slug
+    ? allLessons.find((item) => item.slug === slug)
+    : allLessons[0];
+
+  return {
+    title: currentLesson?.title
+      ? `${currentLesson.title} | ${findCourse.data.title}`
+      : findCourse.data.title,
+  };
+}
+
 export default async function LessonPage({
   params,
   searchParams,
 }: LessonPageProps) {
-  const [{ course }, { slug }] = await Promise.all([params, searchParams]);
-  const findCourse = await getCourseBySlug({ slug: course });
-  if (!course || !slug || !findCourse?.data) {
-    notFound();
-  }
-  const [lessonDetail, histories] = await Promise.all([
-    getLessonBySlug({
-      slug,
-      course: findCourse.data._id,
-    }),
-    getHistoriesByCourse({
-      course: findCourse.data._id,
-    }),
+  const [{ userId }, { course }, { slug }] = await Promise.all([
+    auth(),
+    params,
+    searchParams,
   ]);
-  if (!lessonDetail?.data) {
+
+  if (!userId) {
+    redirect("/sign-in");
+  }
+
+  if (!course) {
     notFound();
   }
-  const lesson = lessonDetail.data;
-  const videoId = lesson.video_url?.split("v=").at(-1);
+
+  const [findUser, findCourse] = await Promise.all([
+    getUserInfo({ userId }),
+    getCourseBySlug({ slug: course }),
+  ]);
+
+  if (!findUser.success || !findUser.data) {
+    redirect("/sign-in");
+  }
+
+  if (!findCourse?.data) {
+    notFound();
+  }
+
+  const isEnrolledCourse =
+    findUser.data.role === EUserRole.ADMIN ||
+    findCourse.data.author === findUser.data._id ||
+    findUser.data.courses?.some((item) => item === findCourse.data?._id);
+
+  if (!isEnrolledCourse) {
+    redirect(`/courses/${course}`);
+  }
+
   const lectures = findCourse.data.lectures || [];
   const allLessons = lectures.flatMap((lecture) => lecture.lessons || []);
-  // Find previous lesson and next lesson
-  const currentLessonIndex = allLessons.findIndex(
-    (item) => item._id === lesson._id
-  );
+  const histories = await getHistoriesByCourse({
+    course: findCourse.data._id,
+  });
+
+  if (!slug) {
+    const completedIds = new Set(
+      (histories ?? []).map((item) => item.lesson.toString())
+    );
+    const resumeLesson =
+      allLessons.find((item) => !completedIds.has(item._id.toString())) ??
+      allLessons[0];
+    if (!resumeLesson?.slug) {
+      notFound();
+    }
+    redirect(`/${course}/lesson?slug=${resumeLesson.slug}`);
+  }
+
+  const currentLessonIndex = allLessons.findIndex((item) => item.slug === slug);
+  const lesson = currentLessonIndex >= 0 ? allLessons[currentLessonIndex] : null;
+  if (!lesson) {
+    notFound();
+  }
+
+  const videoId = extractYoutubeId(lesson.video_url);
   const currentLecture = lectures.find((lecture) =>
     lecture.lessons?.some((item) => item._id === lesson._id)
   );
   const prevLesson =
     currentLessonIndex > 0 ? allLessons[currentLessonIndex - 1] : null;
   const nextLesson =
-    currentLessonIndex >= 0 && currentLessonIndex < allLessons.length - 1
+    currentLessonIndex < allLessons.length - 1
       ? allLessons[currentLessonIndex + 1]
       : null;
 
@@ -129,7 +198,7 @@ export default async function LessonPage({
             </h2>
             {lesson.content ? (
               <div
-                className="text-muted-foreground [&_a]:text-primary [&_blockquote]:border-primary/50 [&_code]:bg-muted [&_h1]:text-foreground [&_h2]:text-foreground [&_h3]:text-foreground [&_pre]:bg-muted space-y-3 overflow-hidden text-sm leading-relaxed break-words [&_a]:underline [&_blockquote]:border-l-3 [&_blockquote]:pl-3 [&_blockquote]:italic [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_h1]:text-lg [&_h1]:font-bold sm:[&_h1]:text-xl [&_h2]:mt-4 [&_h2]:text-base [&_h2]:font-bold sm:[&_h2]:text-lg [&_h3]:mt-3 [&_h3]:text-sm [&_h3]:font-semibold sm:[&_h3]:text-base [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-lg [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:p-3 [&_table]:block [&_table]:overflow-x-auto [&_ul]:list-disc [&_ul]:pl-5"
+                className="text-muted-foreground [&_a]:text-primary [&_blockquote]:border-primary/50 [&_code]:bg-muted [&_h1]:text-foreground [&_h2]:text-foreground [&_h3]:text-foreground [&_pre]:bg-muted space-y-3 overflow-hidden text-sm leading-relaxed wrap-break-word [&_a]:underline [&_blockquote]:border-l-3 [&_blockquote]:pl-3 [&_blockquote]:italic [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_h1]:text-lg [&_h1]:font-bold sm:[&_h1]:text-xl [&_h2]:mt-4 [&_h2]:text-base [&_h2]:font-bold sm:[&_h2]:text-lg [&_h3]:mt-3 [&_h3]:text-sm [&_h3]:font-semibold sm:[&_h3]:text-base [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-lg [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:p-3 [&_table]:block [&_table]:overflow-x-auto [&_ul]:list-disc [&_ul]:pl-5"
                 dangerouslySetInnerHTML={{ __html: lesson.content }}
               />
             ) : (

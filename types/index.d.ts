@@ -1,4 +1,9 @@
-import type { ECourseLevel, ECourseStatus } from "./enum";
+import type {
+  ECourseLevel,
+  ECourseStatus,
+  EUserRole,
+  EUserStatus,
+} from "./enum";
 
 export type TActiveLinkProps = {
   url: string;
@@ -10,7 +15,20 @@ export type TMenuItem = {
   title: string;
   icon?: React.ReactNode;
 };
-
+export type TUser = {
+  _id: string;
+  clerkId: string;
+  name?: string;
+  username: string;
+  email: string;
+  avatar?: string;
+  courses: string[];
+  status: EUserStatus;
+  role: EUserRole;
+  created_at: string;
+  createdAt: string;
+  updatedAt: string;
+};
 export type TCreateUser = {
   clerkId: string;
   username: string;
