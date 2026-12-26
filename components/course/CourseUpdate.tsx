@@ -84,6 +84,7 @@ export default function CourseUpdate({ course }: { course: TCourseItem }) {
       const res = await updateCourse({
         slug: course.slug,
         updateData: values,
+        path: "/manage/courses",
       });
 
       if (!res.success) {
@@ -101,11 +102,7 @@ export default function CourseUpdate({ course }: { course: TCourseItem }) {
         type: "success",
       });
 
-      if (res.data.slug !== course.slug) {
-        router.replace(`/manage/courses/update?slug=${res.data.slug}`);
-      } else {
-        router.refresh();
-      }
+      router.push("/manage/courses");
     } catch (error) {
       toast.add({
         title: "Cập nhật thất bại",

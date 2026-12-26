@@ -171,14 +171,26 @@ const CourseManage = ({ courses }: { courses: TCourseItem[] }) => {
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Link
+                          href={`/manage/courses/update-content?slug=${course.slug}`}
+                          title="Cập nhật nội dung khóa học"
+                          aria-label="Cập nhật nội dung khóa học"
+                          className={COMMON_CLASSNAME.action}
+                        >
+                          <BookOpen />
+                        </Link>
+                        <Link
                           href={`/courses/${course.slug}`}
                           target="_blank"
+                          title="Xem khóa học"
+                          aria-label="Xem khóa học"
                           className={COMMON_CLASSNAME.action}
                         >
                           <Eye />
                         </Link>
                         <Link
                           href={`/manage/courses/update?slug=${course.slug}`}
+                          title="Chỉnh sửa khóa học"
+                          aria-label="Chỉnh sửa khóa học"
                           className={COMMON_CLASSNAME.action}
                         >
                           <Pencil />
@@ -186,6 +198,8 @@ const CourseManage = ({ courses }: { courses: TCourseItem[] }) => {
                         <button
                           type="button"
                           onClick={() => handleDelete(course.slug)}
+                          title="Xóa khóa học"
+                          aria-label="Xóa khóa học"
                           className={COMMON_CLASSNAME.action}
                         >
                           <Trash2 />
